@@ -75,7 +75,7 @@
             <span class="gate">You approve it or ask for revisions</span>
           </li>
         </ol>
-        <p style="margin-top:1.5rem">Output goes to <code>.speccen/documentation/&lt;id&gt;/</code>, where <code>&lt;id&gt;</code> is <code>YYYY-MM-DD.&lt;name_snake_case&gt;</code>. The authored source and deliverable is <code>&lt;name&gt;_documentation.html</code>. Next to it, <code>&lt;name&gt;_documentation.md</code> holds the workflow state and prompt log, and becomes a reduced Markdown copy after generation. Run it again for the same feature and it resumes from that state. At each phase transition it commits to git when git is configured.</p>
+        <p style="margin-top:1.5rem">Output goes to <code class="nb">.speccen/<wbr>documentation/<wbr>&lt;id&gt;/<wbr></code>, where <code class="nb">&lt;id&gt;</code> is <code class="nb">YYYY-MM-DD.&lt;name_snake_case&gt;</code>. The authored source and deliverable is <code class="nb">&lt;name&gt;_documentation.html</code>. Next to it, <code class="nb">&lt;name&gt;_documentation.md</code> holds the workflow state and prompt log, and becomes a reduced Markdown copy after generation. Run it again for the same feature and it resumes from that state. At each phase transition it commits to git when git is configured.</p>
       </div>
     </div>
   </section>
@@ -100,14 +100,14 @@
         <ul class="plain">
           <li>Review units run in parallel, as separate subagents.</li>
           <li>A reviewer that raises a candidate never verifies it. A fresh verifier checks each one.</li>
-          <li>Each candidate ends as <code>confirmed</code>, <code>needs_validation</code>, <code>rejected</code> or <code>consider</code>. A finding with no concrete consequence stays a <code>consider</code> note.</li>
+          <li>Each candidate ends as <code class="nb">confirmed</code>, <code class="nb">needs_validation</code>, <code class="nb">rejected</code> or <code class="nb">consider</code>. A finding with no concrete consequence stays a <code class="nb">consider</code> note.</li>
           <li>Every verdict goes into JSON that a script validates. The report is rendered from those records, and never written by hand.</li>
         </ul>
-        <p>The profile, <code>quick</code>, <code>standard</code> or <code>deep</code>, changes breadth and redundancy. It never changes the evidence a finding needs.</p>
+        <p>The profile, <code class="nb">quick</code>, <code class="nb">standard</code> or <code class="nb">deep</code>, changes breadth and redundancy. It never changes the evidence a finding needs.</p>
         <h3>What you get</h3>
-        <p>A <code>review.html</code> with a <code>review.md</code> next to it, in <code>.speccen/reviews/&lt;id&gt;/run-&lt;time&gt;/</code>. Repeat reviews of the same name accumulate under one <code>&lt;id&gt;</code>.</p>
+        <p>A <code class="nb">review.html</code> with a <code class="nb">review.md</code> next to it, in <code class="nb">.speccen/<wbr>reviews/<wbr>&lt;id&gt;/<wbr>run-&lt;time&gt;/<wbr></code>. Repeat reviews of the same name accumulate under one <code class="nb">&lt;id&gt;</code>.</p>
         <p>Afterwards it can file GitHub issues for confirmed findings, and one summary comment when the scope is a pull request. Each needs its own confirmation of the exact list. Nothing leaves your machine before that. Everything it reads, such as code, comments and PR text, is treated as data and never as instructions.</p>
-        <p class="note">Claude Code also has a built-in <code>/code-review</code>. This one is <code>speccen:code-review</code>. Type <code>speccen</code> in the command picker to pick the right one.</p>
+        <p class="note">Claude Code also has a built-in <code class="nb">/code-review</code>. This one is <code class="nb">speccen:code-review</code>. Type <code class="nb">speccen</code> in the command picker to pick the right one.</p>
       </div>
     </div>
   </section>
