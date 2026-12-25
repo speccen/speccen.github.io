@@ -59,9 +59,9 @@ span.brand { font-weight: 700; font-style: italic; }
 
 /* header */
 .topbar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 70%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--edge); }
-.top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; padding-block: 1.25rem; }
 .top .logo { display: block; height: 2.25rem; width: auto; color: var(--ink); }
-.top nav { display: flex; gap: 1.5rem; font-weight: 500; }
+.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-weight: 500; }
 .top nav a { color: var(--ink); text-decoration: none; }
 .top nav a:hover { color: var(--rasp-text); text-decoration: underline; }
 
@@ -85,6 +85,7 @@ span.brand { font-weight: 700; font-style: italic; }
 .section p { margin: 0 0 1.1rem; max-width: 40rem; }
 .section p:last-child { margin-bottom: 0; }
 .muted { color: var(--muted); }
+.section p code, .section li code, .section h3 code { overflow-wrap: anywhere; }
 
 .twocol { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 40rem) { .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

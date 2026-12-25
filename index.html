@@ -114,9 +114,9 @@ span.brand { font-weight: 700; font-style: italic; }
 
 /* header */
 .topbar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 70%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--edge); }
-.top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; padding-block: 1.25rem; }
 .top .logo { display: block; height: 2.25rem; width: auto; color: var(--ink); }
-.top nav { display: flex; gap: 1.5rem; font-weight: 500; }
+.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-weight: 500; }
 .top nav a { color: var(--ink); text-decoration: none; }
 .top nav a:hover { color: var(--rasp-text); text-decoration: underline; }
 
@@ -200,6 +200,7 @@ span.brand { font-weight: 700; font-style: italic; }
 .section p { margin: 0 0 1.1rem; max-width: 40rem; }
 .section p:last-child { margin-bottom: 0; }
 .muted { color: var(--muted); }
+.section p code, .section li code, .section h3 code { overflow-wrap: anywhere; }
 
 .twocol { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 40rem) { .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
@@ -207,6 +208,14 @@ span.brand { font-weight: 700; font-style: italic; }
 .twocol > div.dashed { border-left-style: dashed; }
 .twocol h3 { margin: 0 0 .5rem; font-size: 1.15rem; font-weight: 700; }
 .twocol p { font-size: 1rem; }
+
+/* run modes */
+.modelist { margin: 0 0 1.5rem; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
+.modelist li { border-left: 3px solid var(--rasp); padding-left: 1.1rem; max-width: 40rem; }
+.modelist li.delegated { border-left-style: dashed; }
+.modelist b { display: block; font-size: 1.15rem; font-weight: 700; }
+.modelist span { display: block; font-size: 1rem; }
+.tag { display: inline-block; margin-left: .4rem; padding: .05rem .6rem; border: 2px dashed var(--line); border-radius: 999px; font-size: .75rem; font-weight: 600; letter-spacing: .02em; vertical-align: .15em; color: var(--muted); }
 
 /* code */
 .code { position: relative; margin: 0 0 1.25rem; background: var(--code-bg); color: var(--code-fg); border-radius: 14px; }
@@ -302,7 +311,7 @@ footer .container { display: flex; flex-wrap: wrap; align-items: baseline; justi
 
   <section class="flow-section container" aria-labelledby="flow-title">
     <h2 id="flow-title" style="position:absolute;left:-999px">The speccen workflow</h2>
-    <div class="flow" id="flow" data-mode="gated">
+    <div class="flow" id="flow" data-mode="interactive">
       <div class="wrapper">
         <div class="twist left" aria-hidden="true"></div>
         <ol class="candy">
@@ -318,7 +327,7 @@ footer .container { display: flex; flex-wrap: wrap; align-items: baseline; justi
 
       <div class="flow-controls">
         <div class="modes" role="group" aria-label="Run mode">
-          <button type="button" data-set="gated" aria-pressed="true">Gated</button>
+          <button type="button" data-set="interactive" aria-pressed="true">Interactive</button>
           <button type="button" data-set="autonomous" aria-pressed="false">Autonomous</button>
         </div>
         <p class="caption" id="caption" aria-live="polite"><span class="swatch" aria-hidden="true"></span><span id="caption-text">Every phase ends with a stop. The next phase starts when you say go.</span></p>
@@ -339,7 +348,7 @@ footer .container { display: flex; flex-wrap: wrap; align-items: baseline; justi
       <h2>Agree the understanding before any code exists</h2>
       <div>
         <p>Fixing a wrong assumption in a document costs almost nothing. Fixing it in shipped code does not. So <span class="brand">speccen</span> builds the understanding first, and you review it while changing it is still cheap.</p>
-        <p>The Architect is the only decision authority. The AI never changes code before the implementation phase, and it never calls itself the author of an artifact. In gated mode it never starts a phase on its own.</p>
+        <p>The Architect is the only decision authority. The AI never changes code before the implementation phase, and it never calls itself the author of an artifact. In interactive mode it never starts a phase on its own.</p>
       </div>
     </div>
   </section>
@@ -348,18 +357,32 @@ footer .container { display: flex; flex-wrap: wrap; align-items: baseline; justi
     <div class="container split">
       <h2>Decide yourself, or delegate on the record</h2>
       <div>
-        <div class="twocol">
-          <div>
-            <h3>Gated, the default</h3>
-            <p>Every phase ends with a stop. Nothing advances without your go.</p>
-          </div>
-          <div class="dashed">
-            <h3>Autonomous</h3>
-            <p>An agent acts as your delegate. It decides only from what you recorded: your ADRs, your prompts, the project conventions and frozen artifacts.</p>
-          </div>
-        </div>
-        <p style="margin-top:1.75rem">The delegate tests itself at every phase end, with cited evidence, and stops when your recorded intent does not decide a material choice. Every choice it makes goes into <code>delegated-decisions.md</code> for you to adopt or override.</p>
-        <p>Some things stay yours: deciding ADRs, promoting knowledge to the durable store, waiving a test, skipping a phase and changing the mode. Set the mode per project, per bundle or per phase in a small YAML file.</p>
+        <ul class="modelist" aria-label="Run modes">
+          <li>
+            <b>Interactive, the default</b>
+            <span>You answer every interview. Every phase ends with a stop, and nothing advances without your go.</span>
+          </li>
+          <li>
+            <b>Guided</b>
+            <span>You answer the Phase 01 interview. When its gate test passes, Phase 02 starts without a stop. After that, as interactive.</span>
+          </li>
+          <li class="delegated">
+            <b>Supervised</b>
+            <span>Your delegate decides and advances. It stops on every material choice your recorded intent leaves open, and on every hard stop.</span>
+          </li>
+          <li class="delegated">
+            <b>Autonomous</b>
+            <span>As supervised, but on an open material choice the delegate takes its own proposal and records it for your review. Only hard stops halt it.</span>
+          </li>
+          <li class="delegated">
+            <b>Factory</b>
+            <span>The whole flow, 01 to 08, with nobody at the keyboard. It works on its own branch and ends with a draft pull request, which is the review. It never merges, deploys or files issues.</span>
+          </li>
+        </ul>
+        <div class="code has-copy"><pre><code>/speccen:start --mode factory --brief &lt;issue-url | file&gt;</code></pre></div>
+        <p>In the delegated modes an agent acts as your delegate. It decides only from what you recorded: your ADRs, your prompts, the project conventions and frozen artifacts. It tests itself at every phase end, with cited evidence.</p>
+        <p>Every choice it makes goes into <code>decisions.md</code> as a numbered entry, for you to adopt or override. A choice that binds code after the feature also gets a pending ADR, so it comes up in review and does not die with the bundle.</p>
+        <p>Some things stay yours: deciding ADRs, promoting knowledge to the durable store, waiving a test, skipping a phase, changing the mode and starting the optional passes. You choose the mode when a run starts, and it holds for the whole bundle. Team defaults live in a small YAML file, with a personal file that is never committed. When a file is invalid, the run falls back to interactive.</p>
       </div>
     </div>
   </section>
@@ -370,13 +393,20 @@ footer .container { display: flex; flex-wrap: wrap; align-items: baseline; justi
       <div>
         <p>Each run produces a bundle: a folder of markdown files that is scaffolding and perishes after merge. The decisions and lessons it produced graduate into a store in your repository.</p>
         <div class="code"><pre><code>.speccen/
-  decisions/    ADRs, the deliberate forks
-  lessons/      what bit us
-  notes/        small decisions and hiccup fixes
-  features/     one node per feature
-  extensions/   your project rules, per phase
-  bundles/      one folder per run, gone after merge
-  index.md      regenerable root index</code></pre></div>
+  index.md        regenerable root index
+  timeline.md     the features, oldest first
+  decisions/      ADRs, the deliberate forks
+  lessons/        what bit us
+  notes/          small decisions and hiccup fixes
+  features/       one node per feature
+  extensions/     your project rules, per phase
+  audits/         maturity audit runs
+  reviews/        code review runs
+  documentation/  code documentation
+  architecture/   system ontology (early)
+  diagnostics/    data probe records (early)
+  factory/        the published factory dashboard
+  bundles/        one folder per run, gone after merge</code></pre></div>
         <p>The store keeps the sign on every fence. Code that contradicts an expectation, with its reason unrecorded, gets cleaned up, and the bug it fixed comes back.</p>
       </div>
     </div>
@@ -420,7 +450,7 @@ copilot plugin install speccen@speccen-ai-toolkit</code></pre></div>
     <div class="container split">
       <h2>Beyond the six phases</h2>
       <div>
-        <p>Three more skills work on their own, with no analysis bundle needed. Their output lands in the same <code>.speccen/</code> store.</p>
+        <p>More skills work on their own, with no analysis bundle needed. Their output lands in the same <code>.speccen/</code> store. The factory dashboard is the exception: it writes next to its own config file.</p>
         <div class="twocol">
           <div>
             <h3>Maturity audit</h3>
@@ -431,6 +461,16 @@ copilot plugin install speccen@speccen-ai-toolkit</code></pre></div>
             <h3>Code documentation and review</h3>
             <p>Document an implementation in two gated phases, or review it against your conventions and its analysis.</p>
             <p><a href="code.html">How to use the code skills</a></p>
+          </div>
+          <div>
+            <h3>System ontology <span class="tag">early</span></h3>
+            <p>Maps a system for AI agents, from the back: the data store first, then the components that use it, then the business rules. Every rule is in plain language and in a formal rule language, and every link says if it was declared, inferred or certified.</p>
+            <p><a href="https://github.com/speccen/speccen-ai-toolkit/tree/main/skills/arch">Read the skills</a></p>
+          </div>
+          <div>
+            <h3>Software factory dashboard <span class="tag">early</span></h3>
+            <p>One page that shows the work flowing through an agentic software factory: the Jira queue, speccen bundles and pull requests, and every release environment. Its connectors for Jira, git and Azure DevOps only read.</p>
+            <p><a href="https://github.com/speccen/speccen-ai-toolkit/tree/main/skills/factory">Read the skills</a></p>
           </div>
         </div>
       </div>
@@ -460,8 +500,8 @@ copilot plugin install speccen@speccen-ai-toolkit</code></pre></div>
   var flow = document.getElementById("flow");
   var text = document.getElementById("caption-text");
   var captions = {
-    gated: "Every phase ends with a stop. The next phase starts when you say go.",
-    autonomous: "Your delegate runs a gate test at every phase end and advances when it passes. It stops and asks you when your recorded intent does not decide."
+    interactive: "Every phase ends with a stop. The next phase starts when you say go.",
+    autonomous: "Your delegate runs a gate test at every phase end and advances when it passes. On a choice your recorded intent does not decide, it takes its own proposal and records it for your review."
   };
   var buttons = flow.querySelectorAll(".modes button");
   Array.prototype.forEach.call(buttons, function (b) {
