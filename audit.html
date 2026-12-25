@@ -83,7 +83,7 @@
         <p class="muted">Not installed yet? <a href="./#install">Install speccen first.</a></p>
         <p>The application name comes from the repository. To name it yourself, pass it as an argument:</p>
         <div class="code has-copy"><pre><code>/speccen:audit 'my-app'</code></pre></div>
-        <p>You never pick an output path. Each run gets a folder in <code>.speccen/audits/</code>. The first run of a codebase is the baseline, <code>YYYY-MM-DD.baseline</code>. Every later run is compared with the previous run and the baseline. To resume an audit, run the command again and pick the run from the list.</p>
+        <p>You never pick an output path. Each run gets a folder in <code class="nb">.speccen/audits/</code>. The first run of a codebase is the baseline, <code class="nb">YYYY-MM-DD.baseline</code>. Every later run is compared with the previous run and the baseline. To resume an audit, run the command again and pick the run from the list.</p>
       </div>
     </div>
   </section>
@@ -99,7 +99,7 @@
           </li>
           <li>
             <h3>Scoring</h3>
-            <p>Each dimension is scored 0 to 4 against its rubric, with evidence. Every dimension gets a <code>result.json</code>, a full <code>detail.md</code> and a bounded <code>summary.md</code>.</p>
+            <p>Each dimension is scored 0 to 4 against its rubric, with evidence. Every dimension gets a <code class="nb">result.json</code>, a full <code class="nb">detail.md</code> and a bounded <code class="nb">summary.md</code>.</p>
           </li>
           <li>
             <h3>Review</h3>
@@ -163,7 +163,7 @@
     &lt;name&gt;/       result.json, detail.md, summary.md
   docs/           doc-executive.md, doc-business.md, doc-technical.md</code></pre></div>
         <p>The scorecard carries four signals: the weighted average, the readiness gate, modernization pressure and the cost-of-ownership signature. A script computes them. The AI never hand-computes a score signal.</p>
-        <p>A scoreboard of all runs sits in <code>.speccen/audits/history.md</code>, with <code>history.json</code> beside it. Keep the audits in git: the trend only means something when earlier runs are there.</p>
+        <p>A scoreboard of all runs sits in <code class="nb">.speccen/<wbr>audits/<wbr>history.md</code>, with <code class="nb">history.json</code> beside it. Keep the audits in git: the trend only means something when earlier runs are there.</p>
       </div>
     </div>
   </section>

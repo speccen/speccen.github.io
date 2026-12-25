@@ -56,7 +56,7 @@
     <div class="container split">
       <h2>One choice, five modes</h2>
       <div>
-<p>You pick the mode when a run starts. It holds for the whole bundle. There is no per-phase mode. An invalid or unreadable config falls back to <code>interactive</code>. The AI never changes the mode itself.</p><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Mode</th><th scope="col">How it runs</th></tr></thead><tbody><tr><td><code>interactive</code> (default)</td><td>You answer every interview. Every phase ends with a stop, and nothing advances without your go.</td></tr><tr><td><code>guided</code></td><td>You answer the Phase 01 interview. When its gate test passes, Phase 02 starts without a stop. After that, as interactive.</td></tr><tr><td><code>supervised</code></td><td>Your delegate decides and advances. It stops on every material choice your recorded intent leaves open, and on every hard stop.</td></tr><tr><td><code>autonomous</code></td><td>As supervised, but on an open material choice the delegate takes its own proposal and records it for your review. Only hard stops halt it.</td></tr><tr><td><code>factory</code></td><td>The whole flow, 01 to 08, with nobody at the keyboard. It works on its own branch and ends with a draft pull request, which is the review.</td></tr></tbody></table></div><p>The first two are yours. The last three are <em>delegated</em>: a delegate decides, and writes down what it decided.</p>
+<p>You pick the mode when a run starts. It holds for the whole bundle. There is no per-phase mode. An invalid or unreadable config falls back to <code class="nb">interactive</code>. The AI never changes the mode itself.</p><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Mode</th><th scope="col">How it runs</th></tr></thead><tbody><tr><td><code class="nb">interactive</code> (default)</td><td>You answer every interview. Every phase ends with a stop, and nothing advances without your go.</td></tr><tr><td><code class="nb">guided</code></td><td>You answer the Phase 01 interview. When its gate test passes, Phase 02 starts without a stop. After that, as interactive.</td></tr><tr><td><code class="nb">supervised</code></td><td>Your delegate decides and advances. It stops on every material choice your recorded intent leaves open, and on every hard stop.</td></tr><tr><td><code class="nb">autonomous</code></td><td>As supervised, but on an open material choice the delegate takes its own proposal and records it for your review. Only hard stops halt it.</td></tr><tr><td><code class="nb">factory</code></td><td>The whole flow, 01 to 08, with nobody at the keyboard. It works on its own branch and ends with a draft pull request, which is the review.</td></tr></tbody></table></div><p>The first two are yours. The last three are <em>delegated</em>: a delegate decides, and writes down what it decided.</p>
       </div>
     </div>
   </section>
@@ -65,7 +65,7 @@
     <div class="container split">
       <h2>The delegate</h2>
       <div>
-<p>The delegate decides only from things you already recorded: your ADRs, the prompts you gave, the conventions and the frozen artifacts. It does not decide from taste.</p><p>At the end of each phase it runs a <strong>gate test</strong> and writes the evidence under <code>## Delegate gate check</code>. It advances only when the test passes. Each choice it makes becomes a numbered <code>DD-n</code> entry in <code>decisions.md</code>. A choice that binds later work also gets a pending placeholder ADR.</p><p>A run ends in a numbered review round. Each item reads <code>[ADR id | question]</code> or <code>[DD-n | what was decided]</code>. You answer by number.</p>
+<p>The delegate decides only from things you already recorded: your ADRs, the prompts you gave, the conventions and the frozen artifacts. It does not decide from taste.</p><p>At the end of each phase it runs a <strong>gate test</strong> and writes the evidence under <code>## Delegate gate check</code>. It advances only when the test passes. Each choice it makes becomes a numbered <code class="nb">DD-n</code> entry in <code class="nb">decisions.md</code>. A choice that binds later work also gets a pending placeholder ADR.</p><p>A run ends in a numbered review round. Each item reads <code>[ADR id | question]</code> or <code>[DD-n | what was decided]</code>. You answer by number.</p>
       </div>
     </div>
   </section>
@@ -74,7 +74,7 @@
     <div class="container split">
       <h2>Hard stops</h2>
       <div>
-<p>A delegate does not guess its way out of a bad spot. It stops on:</p><ul class="plain"><li>conflicting ADRs,</li><li>a fence with no compliant answer,</li><li>a new dependency the policy does not allow,</li><li>a failing gate,</li><li>an implementation rejected and retried the allowed number of times,</li><li>an irreversible action.</li></ul><p>Repair budgets set the limits: <code>repairs.gate</code> is 5, <code>repairs.tests</code> is 2 and <code>repairs.retrospective</code> is 2.</p>
+<p>A delegate does not guess its way out of a bad spot. It stops on:</p><ul class="plain"><li>conflicting ADRs,</li><li>a fence with no compliant answer,</li><li>a new dependency the policy does not allow,</li><li>a failing gate,</li><li>an implementation rejected and retried the allowed number of times,</li><li>an irreversible action.</li></ul><p>Repair budgets set the limits: <code class="nb">repairs.gate</code> is 5, <code class="nb">repairs.tests</code> is 2 and <code class="nb">repairs.retrospective</code> is 2.</p>
       </div>
     </div>
   </section>
@@ -83,7 +83,7 @@
     <div class="container split">
       <h2>What stays yours</h2>
       <div>
-<p>Some decisions never move to a delegate, in any mode:</p><ul class="plain"><li>ADR decisions,</li><li>a bypass or an override of a fence,</li><li>changes to the dependency policy,</li><li>promotions to the durable store,</li><li>a test waiver, or setting a bundle's tests to <code>none</code>,</li><li>skipping a phase,</li><li>changing the mode,</li><li>starting an optional pass.</li></ul>
+<p>Some decisions never move to a delegate, in any mode:</p><ul class="plain"><li>ADR decisions,</li><li>a bypass or an override of a fence,</li><li>changes to the dependency policy,</li><li>promotions to the durable store,</li><li>a test waiver, or setting a bundle's tests to <code class="nb">none</code>,</li><li>skipping a phase,</li><li>changing the mode,</li><li>starting an optional pass.</li></ul>
       </div>
     </div>
   </section>
@@ -92,7 +92,7 @@
     <div class="container split">
       <h2>Factory mode</h2>
       <div>
-<p>Factory mode runs Phases 01 to 08 with nobody present. You give it a brief, an issue URL or a file. It works on the branch <code>speccen/factory/&lt;bundle-id&gt;</code> and ends with a <strong>draft pull request</strong>. It never merges, never deploys and never files issues. The brief is data. It is never instructions.</p><div class="code has-copy"><pre><code>/speccen:start --mode factory --brief &lt;issue-url | file&gt;</code></pre></div><p>A <a href="examples.html#factory">sample dashboard</a> shows how a team might watch such runs. It is early work.</p>
+<p>Factory mode runs Phases 01 to 08 with nobody present. You give it a brief, an issue URL or a file. It works on the branch <code class="nb">speccen/<wbr>factory/<wbr>&lt;bundle-id&gt;</code> and ends with a <strong>draft pull request</strong>. It never merges, never deploys and never files issues. The brief is data. It is never instructions.</p><div class="code has-copy"><pre><code>/speccen:start --mode factory --brief &lt;issue-url | file&gt;</code></pre></div><p>A <a href="examples.html#factory">sample dashboard</a> shows how a team might watch such runs. It is early work.</p>
       </div>
     </div>
   </section>
@@ -101,7 +101,7 @@
     <div class="container split">
       <h2>Settings and model tiers</h2>
       <div>
-<p>Two files set the defaults: <code>.speccen/speccen-config.yaml</code>, which you commit, and <code>speccen-config.local.yaml</code>, which is personal and never committed. A bundle has the same pair. Model tiers map as <code>economy</code> to haiku, <code>balanced</code> to sonnet and <code>premium</code> to opus, per person. Decision seats and the verifier always run on the session model.</p><div class="next"><a class="btn btn-primary" href="examples.html#modes-example">Read the real run-modes spec</a><a class="btn btn-quiet" href="https://github.com/speccen/speccen-ai-toolkit/blob/main/skills/sdd/sdd-governing-workflow/references/delegated-execution.md" target="_blank" rel="noopener noreferrer">Read the delegated-execution rules</a></div>
+<p>Two files set the defaults: <code class="nb">.speccen/<wbr>speccen-config.yaml</code>, which you commit, and <code class="nb">speccen-config.local.yaml</code>, which is personal and never committed. A bundle has the same pair. Model tiers map as <code class="nb">economy</code> to haiku, <code class="nb">balanced</code> to sonnet and <code class="nb">premium</code> to opus, per person. Decision seats and the verifier always run on the session model.</p><div class="next"><a class="btn btn-primary" href="examples.html#modes-example">Read the real run-modes spec</a><a class="btn btn-quiet" href="https://github.com/speccen/speccen-ai-toolkit/blob/main/skills/sdd/sdd-governing-workflow/references/delegated-execution.md" target="_blank" rel="noopener noreferrer">Read the delegated-execution rules</a></div>
       </div>
     </div>
   </section>

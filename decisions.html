@@ -74,7 +74,7 @@
     <div class="container split">
       <h2>The fence record</h2>
       <div>
-<p>Every decision that touches a fence gets a numbered record, <code>FR-1</code>, <code>FR-2</code> and so on, in <code>decisions.md</code>. This holds in <strong>every</strong> mode. The record quotes the "Why" of the fence word for word. If no reason was written down, it says <code>no reason recorded</code>. The fence still stands.</p><div class="code"><pre><code>## FR-3 — Cache the price list in memory
+<p>Every decision that touches a fence gets a numbered record, <code class="nb">FR-1</code>, <code class="nb">FR-2</code> and so on, in <code class="nb">decisions.md</code>. This holds in <strong>every</strong> mode. The record quotes the "Why" of the fence word for word. If no reason was written down, it says <code>no reason recorded</code>. The fence still stands.</p><div class="code"><pre><code>## FR-3 — Cache the price list in memory
 
 |     | Info |
 | --- | --- |
@@ -84,7 +84,7 @@
 | **Why it stands** | "Stale prices once caused a billing dispute." |
 | **Crosses** | yes: the plan item adds a shared in-memory cache |
 | **Outcome** | stop: fence question |
-| **Chosen by** | — |</code></pre></div><p>The outcome is one of five: <code>does not cross</code>, <code>complies</code>, <code>bypass</code>, <code>override</code> or <code>stop: fence question</code>.</p>
+| **Chosen by** | — |</code></pre></div><p>The outcome is one of five: <code>does not cross</code>, <code class="nb">complies</code>, <code class="nb">bypass</code>, <code class="nb">override</code> or <code>stop: fence question</code>.</p>
       </div>
     </div>
   </section>
@@ -93,7 +93,7 @@
     <div class="container split">
       <h2>Who may cross a fence</h2>
       <div>
-<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Outcome</th><th scope="col">What it means</th><th scope="col">Who chooses</th></tr></thead><tbody><tr><td><code>complies</code></td><td>The decision found a way that respects the fence.</td><td>The AI or the delegate</td></tr><tr><td><code>bypass</code></td><td>The decision crosses the fence for this feature only. The parent ADR stays valid elsewhere. It is recorded as a scoped override.</td><td>Only the Architect</td></tr><tr><td><code>override</code></td><td>A new ADR replaces the old one. It carries a <strong>Supersedes</strong> row.</td><td>Only the Architect</td></tr><tr><td><code>stop</code></td><td>Nothing complies. The run stops and asks: "ADR-x stands because …; this needs …; keep the fence or move it?"</td><td>The Architect answers</td></tr></tbody></table></div><p>A delegate never bypasses and never overrides. When a delegated run hits a fence it cannot respect, it stops.</p><p>Precedence is fixed. An ADR beats the brief. A newer decided ADR beats an older one only through a recorded Supersedes or a scoped override. A pending ADR never beats a decided one.</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Outcome</th><th scope="col">What it means</th><th scope="col">Who chooses</th></tr></thead><tbody><tr><td><code class="nb">complies</code></td><td>The decision found a way that respects the fence.</td><td>The AI or the delegate</td></tr><tr><td><code class="nb">bypass</code></td><td>The decision crosses the fence for this feature only. The parent ADR stays valid elsewhere. It is recorded as a scoped override.</td><td>Only the Architect</td></tr><tr><td><code class="nb">override</code></td><td>A new ADR replaces the old one. It carries a <strong>Supersedes</strong> row.</td><td>Only the Architect</td></tr><tr><td><code class="nb">stop</code></td><td>Nothing complies. The run stops and asks: "ADR-x stands because …; this needs …; keep the fence or move it?"</td><td>The Architect answers</td></tr></tbody></table></div><p>A delegate never bypasses and never overrides. When a delegated run hits a fence it cannot respect, it stops.</p><p>Precedence is fixed. An ADR beats the brief. A newer decided ADR beats an older one only through a recorded Supersedes or a scoped override. A pending ADR never beats a decided one.</p>
       </div>
     </div>
   </section>
@@ -111,7 +111,7 @@
     <div class="container split">
       <h2>Dependencies are fences too</h2>
       <div>
-<p>A new library is a decision that is easy to make and hard to undo. <code>.speccen/dependency-policy.yaml</code> holds the rules. speccen generates it with every rule commented out, so <strong>it allows nothing</strong> until the Architect sets rules. A disallowed new dependency is a hard stop in a delegated run. Widening the policy stays the Architect's decision.</p>
+<p>A new library is a decision that is easy to make and hard to undo. <code class="nb">.speccen/<wbr>dependency-policy.yaml</code> holds the rules. speccen generates it with every rule commented out, so <strong>it allows nothing</strong> until the Architect sets rules. A disallowed new dependency is a hard stop in a delegated run. Widening the policy stays the Architect's decision.</p>
       </div>
     </div>
   </section>
@@ -120,7 +120,7 @@
     <div class="container split">
       <h2>Where decisions live</h2>
       <div>
-<p>The durable store is a folder, <code>.speccen/</code>, in your repository. It holds <code>decisions/</code>, <code>lessons/</code>, <code>notes/</code>, <code>features/</code>, an <code>index.md</code> and a <code>timeline.md</code>. A feature's working folder, its <em>bundle</em>, is disposable. What deserves to last graduates at close-out. A decision that binds later work becomes an ADR, even when the delegate made it: it gets a pending placeholder, and the Architect decides.</p><p>The entry discipline is adapted from the MIT-licensed "Keep the Why".</p><div class="next"><a class="btn btn-primary" href="examples.html#fence-example">Read the real fence spec</a><a class="btn btn-quiet" href="https://github.com/speccen/speccen-ai-toolkit/blob/main/skills/sdd/sdd-governing-workflow/references/fence-check.md" target="_blank" rel="noopener noreferrer">Read the fence-check procedure</a></div>
+<p>The durable store is a folder, <code class="nb">.speccen/</code>, in your repository. It holds <code class="nb">decisions/</code>, <code class="nb">lessons/</code>, <code class="nb">notes/</code>, <code class="nb">features/</code>, an <code class="nb">index.md</code> and a <code class="nb">timeline.md</code>. A feature's working folder, its <em>bundle</em>, is disposable. What deserves to last graduates at close-out. A decision that binds later work becomes an ADR, even when the delegate made it: it gets a pending placeholder, and the Architect decides.</p><p>The entry discipline is adapted from the MIT-licensed "Keep the Why".</p><div class="next"><a class="btn btn-primary" href="examples.html#fence-example">Read the real fence spec</a><a class="btn btn-quiet" href="https://github.com/speccen/speccen-ai-toolkit/blob/main/skills/sdd/sdd-governing-workflow/references/fence-check.md" target="_blank" rel="noopener noreferrer">Read the fence-check procedure</a></div>
       </div>
     </div>
   </section>

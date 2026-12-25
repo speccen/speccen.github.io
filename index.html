@@ -415,7 +415,7 @@ footer .container { display: flex; flex-wrap: wrap; align-items: baseline; justi
         </ul>
         <div class="code has-copy"><pre><code>/speccen:start --mode factory --brief &lt;issue-url | file&gt;</code></pre></div>
         <p>In the delegated modes an agent acts as your delegate. It decides only from what you recorded: your ADRs, your prompts, the project conventions and frozen artifacts. It tests itself at every phase end, with cited evidence.</p>
-        <p>Every choice it makes goes into <code>decisions.md</code> as a numbered entry, for you to adopt or override. A choice that binds code after the feature also gets a pending ADR, so it comes up in review and does not die with the bundle.</p>
+        <p>Every choice it makes goes into <code class="nb">decisions.md</code> as a numbered entry, for you to adopt or override. A choice that binds code after the feature also gets a pending ADR, so it comes up in review and does not die with the bundle.</p>
         <p>Some things stay yours: deciding ADRs, promoting knowledge to the durable store, waiving a test, skipping a phase, changing the mode and starting the optional passes. You choose the mode when a run starts, and it holds for the whole bundle. Team defaults live in a small YAML file, with a personal file that is never committed. When a file is invalid, the run falls back to interactive.</p>
         <p><a href="modes.html">How the delegate, hard stops and factory mode work</a></p>
       </div>
@@ -497,7 +497,7 @@ copilot plugin install speccen@speccen-ai-toolkit</code></pre></div>
     <div class="container split">
       <h2>Beyond the six phases</h2>
       <div>
-        <p>More skills work on their own, with no analysis bundle needed. Their output lands in the same <code>.speccen/</code> store. The factory dashboard is the exception: it writes next to its own config file.</p>
+        <p>More skills work on their own, with no analysis bundle needed. Their output lands in the same <code class="nb">.speccen/</code> store. The factory dashboard is the exception: it writes next to its own config file.</p>
         <div class="twocol">
           <div>
             <h3>Maturity audit</h3>
