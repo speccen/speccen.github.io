@@ -20,4 +20,24 @@
     <loc>https://speccen.dev/slides.html</loc>
     <lastmod>2026-11-05</lastmod>
   </url>
+  <url>
+    <loc>https://speccen.dev/decisions.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://speccen.dev/modes.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://speccen.dev/tests.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://speccen.dev/examples.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://speccen.dev/ontology.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
 </urlset>
