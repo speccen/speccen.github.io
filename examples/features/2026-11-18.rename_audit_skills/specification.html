@@ -57,7 +57,7 @@ summary{cursor:pointer;font-weight:600}
 </head>
 <body>
 <main>
-<p class="nav"><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/index.md" target="_blank" rel="noopener noreferrer">Index</a> · <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/phase-04-specification/summary.md" target="_blank" rel="noopener noreferrer">Phase 04 summary</a> · <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/phase-04-specification/phase.md#implementation-plan" target="_blank" rel="noopener noreferrer">Implementation Plan</a> · <a href="./reference.html">Reference</a> (what was actually built)</p>
+<p class="nav">Index · Phase 04 summary · Implementation Plan · <a href="./reference.html">Reference</a> (what was actually built)</p>
 <h1>Audit skills with <code>audit-</code> names</h1>
 <p class="lede">Intent specification. The five audit skills get folder names equal to their skill names, with the <code>audit-</code> prefix. Nothing else changes.</p>
 <ul class="facts"><li>Kind: refactoring</li><li>Mode: autonomous</li><li>Base: <code>e824b5c</code> (26.1116.3)</li><li>Requirements: 8</li><li>Checks: 14</li><li>Baseline rubric hash: <code>212cd4db08e1</code></li></ul>
@@ -67,7 +67,7 @@ summary{cursor:pointer;font-weight:600}
 <p>speccen groups its skills in three folders: <code>skills/sdd/</code>, <code>skills/code/</code> and <code>skills/audit/</code>. Commit <code>1c41496</code> gave every sdd skill a folder name equal to its skill name, with the <code>sdd-</code> prefix. The code skills follow the same rule. The audit skills do not.</p>
 <p>The change moves the five audit folders to <code>audit-&lt;role&gt;</code> names. The governing audit skill changes its name from <code>app-maturity-audit</code> to <code>audit-maturity</code>. Every path to the old folders changes with them. The rubric hash, the audit run layout and the <code>.speccen/</code> history stay the same.</p>
 <p>The change also repairs the README audit table. The sdd rename pointed that table at <code>sdd-*</code> folders that do not exist.</p>
-<p>Source: the Architect's brief (<a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/log.md" target="_blank" rel="noopener noreferrer">log</a>, 2026-11-18 07:58); <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/phase-01-feature-analysis/phase.md#feature-description" target="_blank" rel="noopener noreferrer">Phase 01</a>.</p>
+<p>Source: the Architect's brief (log, 2026-11-18 07:58); Phase 01.</p>
 
 <h2 id="context">Where the skills live (L1)</h2>
 <figure><svg viewBox="0 0 760 230" width="100%" role="img" aria-label="Context: the command and the docs point to the governing audit skill; the governing skill loads four stage skills.">
@@ -81,7 +81,7 @@ summary{cursor:pointer;font-weight:600}
 <rect class="boxchg" x="580" y="150" width="160" height="60" rx="6"/><text x="660" y="175" text-anchor="middle">audit-synthesis</text><text class="small" x="660" y="194" text-anchor="middle">audience docs</text>
 <path class="arrow" d="M220,50 L280,50"/><path class="arrow" d="M540,50 L480,50"/><path class="arrow" d="M330,80 L110,150"/><path class="arrow" d="M370,80 L290,150"/><path class="arrow" d="M400,80 L470,150"/><path class="arrow" d="M430,80 L650,150"/>
 </svg><figcaption>Every box changes its folder name. Only <code>audit-maturity</code> also changes its skill name. Highlighted: changed.</figcaption></figure>
-<p>The plugin manifest names the group <code>./skills/audit/</code>, not single folders. The manifest does not change (<a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/phase-02-code-analysis/phase.md#code-analysis" target="_blank" rel="noopener noreferrer">Phase 02</a>).</p>
+<p>The plugin manifest names the group <code>./skills/audit/</code>, not single folders. The manifest does not change (Phase 02).</p>
 
 <h2 id="parts">The files that change (L2)</h2>
 <p class="legend"><span style="background:var(--chg)">changed</span></p>
@@ -108,7 +108,7 @@ summary{cursor:pointer;font-weight:600}
 <tr><td><code>sdd-governing-audit/</code> … <code>sdd-synthesis/</code> (README table only)</td><td><code>audit-maturity/</code> … <code>audit-synthesis/</code></td></tr>
 </table></div></details>
 <details><summary>The new README upgrade note</summary>
-<p>The note tells a user with a local copy which old folders to remove. The note now lists the five old audit folders and says that the audit folders have new names (<a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-10" target="_blank" rel="noopener noreferrer">DD-10</a>). The full text is in the <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/phase-04-specification/phase.md#implementation-plan" target="_blank" rel="noopener noreferrer">plan</a>.</p></details>
+<p>The note tells a user with a local copy which old folders to remove. The note now lists the five old audit folders and says that the audit folders have new names (DD-10). The full text is in the plan.</p></details>
 
 <h2 id="runtime">The one runtime path (L3)</h2>
 <p>The audit scripts stamp each run with a hash of the rubrics and the scorer. Two runs compare like-for-like only when their hashes are equal. <code>compare_scorecards.py</code> finds the rubrics through two folder names. These names change. The file names and the bytes do not change, so the hash stays <code>212cd4db08e1</code>.</p>
@@ -119,19 +119,19 @@ summary{cursor:pointer;font-weight:600}
 <rect class="boxchg" x="410" y="80" width="330" height="56" rx="6"/><text x="575" y="104" text-anchor="middle">audit-scorecard-review/scripts/build_scorecard.py</text><text class="small" x="575" y="124" text-anchor="middle">line 34 · the scorer</text>
 <rect class="box" x="230" y="170" width="300" height="56" rx="6"/><text x="380" y="194" text-anchor="middle">hash base names + bytes</text><text class="small" x="380" y="214" text-anchor="middle">same input → 212cd4db08e1</text>
 <path class="arrow" d="M330,50 L200,80" style="marker-end:url(#ah2)"/><path class="arrow" d="M430,50 L560,80" style="marker-end:url(#ah2)"/><path class="arrow" d="M185,136 L320,170" style="marker-end:url(#ah2)"/><path class="arrow" d="M575,136 L440,170" style="marker-end:url(#ah2)"/>
-</svg><figcaption>Only the two folder names change. A wrong name at line 33 drops the rubrics with no error. A wrong name at line 34 stops the script with an error (<a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/phase-02-code-analysis/phase.md#code-analysis" target="_blank" rel="noopener noreferrer">Phase 02</a>).</figcaption></figure>
+</svg><figcaption>Only the two folder names change. A wrong name at line 33 drops the rubrics with no error. A wrong name at line 34 stops the script with an error (Phase 02).</figcaption></figure>
 
 <h2 id="decisions">Decisions</h2>
-<p>The bundle has one ADR, from the review round. No standing decision in <code>.speccen/decisions/</code> governs skill names. The delegate took these decisions from the brief (<a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md" target="_blank" rel="noopener noreferrer">delegated decisions</a>):</p>
+<p>The bundle has one ADR, from the review round. No standing decision in <code>.speccen/decisions/</code> governs skill names. The delegate took these decisions from the brief (delegated decisions):</p>
 <div class="tablewrap"><table><tr><th>Decision</th><th>Effect</th></tr>
-<tr><td><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-1" target="_blank" rel="noopener noreferrer">DD-1</a></td><td>No file in <code>.speccen/</code> outside this bundle changes.</td></tr>
-<tr><td><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-2" target="_blank" rel="noopener noreferrer">DD-2</a>, <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-4" target="_blank" rel="noopener noreferrer">DD-4</a></td><td>One code commit with the brief's message and no trailer. Bundle commits are separate.</td></tr>
-<tr><td><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-3" target="_blank" rel="noopener noreferrer">DD-3</a></td><td>Push and pull request wait for the Architect.</td></tr>
-<tr class="chg"><td><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-7" target="_blank" rel="noopener noreferrer">DD-7</a> (material, unconfirmed)</td><td>The Verification 1 search gets <code>\b</code> after the <code>sdd-(…)</code> group, so <code>sdd-reconcile</code> does not match.</td></tr>
-<tr class="chg"><td><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-8" target="_blank" rel="noopener noreferrer">DD-8</a> (overridden) → <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/adrs/2026-11-18.architecture_reading_guide_sdd_path.md#decision" target="_blank" rel="noopener noreferrer">ADR</a></td><td>The Architect overrode DD-8. <code>ARCHITECTURE.md:307</code> now names <code>skills/sdd/sdd-*/SKILL.md</code>. The fix is part of the one code commit.</td></tr>
-<tr><td><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-9" target="_blank" rel="noopener noreferrer">DD-9</a></td><td>The four stage descriptions change only the governing skill name.</td></tr>
-<tr><td><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-10" target="_blank" rel="noopener noreferrer">DD-10</a></td><td>The README note says that the audit folders have new names.</td></tr>
-<tr><td><a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-11" target="_blank" rel="noopener noreferrer">DD-11</a>, <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/delegated-decisions.md#dd-12" target="_blank" rel="noopener noreferrer">DD-12</a></td><td>The script check runs in the scratchpad. The checks live in <code>files/</code> of the bundle.</td></tr>
+<tr><td>DD-1</td><td>No file in <code>.speccen/</code> outside this bundle changes.</td></tr>
+<tr><td>DD-2, DD-4</td><td>One code commit with the brief's message and no trailer. Bundle commits are separate.</td></tr>
+<tr><td>DD-3</td><td>Push and pull request wait for the Architect.</td></tr>
+<tr class="chg"><td>DD-7 (material, unconfirmed)</td><td>The Verification 1 search gets <code>\b</code> after the <code>sdd-(…)</code> group, so <code>sdd-reconcile</code> does not match.</td></tr>
+<tr class="chg"><td>DD-8 (overridden) → ADR</td><td>The Architect overrode DD-8. <code>ARCHITECTURE.md:307</code> now names <code>skills/sdd/sdd-*/SKILL.md</code>. The fix is part of the one code commit.</td></tr>
+<tr><td>DD-9</td><td>The four stage descriptions change only the governing skill name.</td></tr>
+<tr><td>DD-10</td><td>The README note says that the audit folders have new names.</td></tr>
+<tr><td>DD-11, DD-12</td><td>The script check runs in the scratchpad. The checks live in <code>files/</code> of the bundle.</td></tr>
 </table></div>
 
 <h2 id="plan">How it is built</h2>
@@ -141,7 +141,7 @@ summary{cursor:pointer;font-weight:600}
 <li><strong>Update the command and the docs</strong>: <code>commands/audit.md</code>, <code>ARCHITECTURE.md</code>, <code>README.md</code>.</li>
 <li><strong>Verify and commit</strong>: run the 14 checks, run the scripts end to end, make one commit.</li>
 </ol>
-<p>Each step and its reason: <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/phase-04-specification/phase.md#implementation-plan" target="_blank" rel="noopener noreferrer">Implementation Plan</a>.</p>
+<p>Each step and its reason: Implementation Plan.</p>
 
 <h2 id="requirements">Requirements &amp; acceptance scenarios</h2>
 <div class="req"><h3>Requirement R-1: folder equals name</h3><p>Each audit skill SHALL live in a folder whose name equals its frontmatter <code>name:</code>, with the <code>audit-</code> prefix and no number.</p>
@@ -170,7 +170,7 @@ summary{cursor:pointer;font-weight:600}
 <ul><li>WHEN the branch commits are listed</li><li>THEN one commit touches paths outside <code>.speccen/</code>, and its message equals the brief's message (T-11)</li></ul></div>
 
 <h2 id="checks">Checks</h2>
-<p>The 14 checks T-1 – T-14 are in the <a href="https://github.com/speccen/speccen-ai-toolkit/blob/main/.speccen/bundles/2026-11-18.rename_audit_skills/phase-04-specification/phase.md#implementation-plan" target="_blank" rel="noopener noreferrer">Test Plan</a>. T-1 – T-3 ran against the planned text in Phase 04 and passed. A broken plan failed T-2.</p>
+<p>The 14 checks T-1 – T-14 are in the Test Plan. T-1 – T-3 ran against the planned text in Phase 04 and passed. A broken plan failed T-2.</p>
 </main>
 </body>
 </html>
