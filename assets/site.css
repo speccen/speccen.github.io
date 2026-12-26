@@ -52,6 +52,7 @@ main a[target="_blank"]:not(.shot)::after, footer a[target="_blank"]::after, .to
 .btn-primary:hover { background: #A81F4C; border-color: #A81F4C; }
 .btn-quiet { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-quiet:hover { border-color: var(--rasp); }
+.open .slides-link { color: #F3EFFA; font-weight: 600; }
 
 /* guide pages: chapters on the left, text on the right */
 .doc { display: grid; gap: 0 clamp(2rem, 6vw, 5rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
