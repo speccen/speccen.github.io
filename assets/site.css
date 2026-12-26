@@ -53,8 +53,7 @@ main a[target="_blank"]:not(.shot)::after, footer a[target="_blank"]::after, .to
 .btn-quiet { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-quiet:hover { border-color: var(--rasp); }
 .open .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 27rem; }
-.open .btn { padding-inline: .5rem; text-align: center; }
-.open .btn-primary { grid-column: 1 / -1; }
+.open .btn { padding-inline: .25rem; text-align: center; white-space: nowrap; }
 .open .btn-quiet { border-color: #A993B8; }
 .open .btn-quiet:hover { border-color: #F3EFFA; }
 
