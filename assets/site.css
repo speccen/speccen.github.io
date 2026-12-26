@@ -52,7 +52,11 @@ main a[target="_blank"]:not(.shot)::after, footer a[target="_blank"]::after, .to
 .btn-primary:hover { background: #A81F4C; border-color: #A81F4C; }
 .btn-quiet { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-quiet:hover { border-color: var(--rasp); }
-.open .slides-link { color: #F3EFFA; font-weight: 600; }
+.open .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 27rem; }
+.open .btn { padding-inline: .5rem; text-align: center; }
+.open .btn-primary { grid-column: 1 / -1; }
+.open .btn-quiet { border-color: #A993B8; }
+.open .btn-quiet:hover { border-color: #F3EFFA; }
 
 /* guide pages: chapters on the left, text on the right */
 .doc { display: grid; gap: 0 clamp(2rem, 6vw, 5rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
